@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anter Bol Gatluak · dev dashboard</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #f4f7fb;
+      color: #1e293b;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    /* smooth gradient dashboard background */
+    .dashboard-bg {
+      background: radial-gradient(circle at 10% 30%, rgba(236, 248, 255, 0.7) 0%, #f0f5fa 90%);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 1.8rem 2rem;
+    }
+
+    /* HEADER with name / role */
+    .hero-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .identity h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      background: linear-gradient(145deg, #0b2b44, #1f4b7a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.02em;
+    }
+
+    .identity .tag {
+      font-size: 1.2rem;
+      color: #2c5f8a;
+      background: rgba(44, 95, 138, 0.08);
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      display: inline-block;
+      margin-top: 0.25rem;
+      font-weight: 500;
+    }
+
+    .badge-panel {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .badge {
+      background: white;
+      padding: 0.6rem 1.5rem;
+      border-radius: 60px;
+      font-weight: 500;
+      box-shadow: 0 8px 20px -6px rgba(0, 35, 70, 0.12);
+      border: 1px solid rgba(255,255,255,0.7);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #144a70;
+    }
+
+    .badge i {
+      color: #2b6c9e;
+    }
+
+    /* dashboard cards grid */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.8rem;
+      margin: 2.5rem 0 3rem;
+    }
+
+    .stat-card {
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(10px);
+      border-radius: 2rem;
+      padding: 1.8rem 1.6rem;
+      box-shadow: 0 20px 35px -10px rgba(20, 60, 100, 0.15);
+      border: 1px solid rgba(255,255,255,0.6);
+      transition: 0.2s ease-in-out;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-6px);
+      background: rgba(255,255,255,0.9);
+      border-color: #a6c9ff;
+    }
+
+    .card-icon {
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, #1e3f5f, #2f6eac);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.8rem;
+    }
+
+    .stat-card h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #0b2d4b;
+    }
+
+    .stat-card p {
+      color: #3e5f7a;
+      margin: 0.5rem 0 1rem;
+    }
+
+    .mini-link {
+      color: #1f5e96;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+    }
+
+    .mini-link:hover {
+      border-bottom-color: #1f5e96;
+      gap: 0.7rem;
+    }
+
+    /* projects preview + detailed cards */
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: #0e304b;
+      margin: 2.5rem 0 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .section-title i {
+      background: #1f4c73;
+      color: white;
+      padding: 0.5rem;
+      border-radius: 50%;
+      font-size: 1.2rem;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .project-card {
+      background: white;
+      border-radius: 2rem;
+      overflow: hidden;
+      box-shadow: 0 15px 30px -12px rgba(20, 55, 90, 0.2);
+      transition: all 0.25s;
+      border: 1px solid rgba(0,70,120,0.08);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      box-shadow: 0 30px 45px -12px #1d3f60a0;
+    }
+
+    .project-img {
+      height: 170px;
+      background: linear-gradient(135deg, #18435c, #30658a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.8);
+      font-size: 3.5rem;
+    }
+
+    .project-content {
+      padding: 1.8rem 1.5rem 1.5rem;
+      flex: 1;
+    }
+
+    .project-content h3 {
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: #102b40;
+    }
+
+    .project-content p {
+      color: #2a4b68;
+      margin: 0.6rem 0 1.2rem;
+    }
+
+    .btn-detail {
+      background: none;
+      border: 2px solid #1e4d77;
+      color: #1e4d77;
+      padding: 0.5rem 1.4rem;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+
+    .btn-detail i {
+      transition: 0.2s;
+    }
+
+    .btn-detail:hover {
+      background: #1e4d77;
+      color: white;
+    }
+    .btn-detail:hover i {
+      transform: translateX(4px);
+      color: white;
+    }
+
+    /* modal / overlay for project detail */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(5px);
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      background: white;
+      max-width: 700px;
+      width: 90%;
+      border-radius: 2.5rem;
+      padding: 2.2rem 2.5rem;
+      box-shadow: 0 40px 70px #0a2335;
+      position: relative;
+      animation: fadeIn 0.3s;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+    .close-modal {
+      position: absolute;
+      top: 1.5rem; right: 1.8rem;
+      font-size: 2rem;
+      cursor: pointer;
+      color: #5f7d9c;
+      transition: 0.1s;
+    }
+    .close-modal:hover { color: #102b40; }
+
+    .modal-title {
+      font-size: 2.2rem;
+      color: #1b3b58;
+      margin-bottom: 0.3rem;
+    }
+    .modal-body {
+      margin: 1.5rem 0;
+      color: #1e3e57;
+      line-height: 1.7;
+    }
+    .modal-body i {
+      color: #235f93;
+      margin-right: 0.5rem;
+    }
+
+    /* about me — readable, interesting */
+    .about-wrap {
+      background: white;
+      border-radius: 2.5rem;
+      padding: 2.5rem;
+      margin: 2.8rem 0;
+      box-shadow: 0 20px 40px -10px #b6d0e6;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      align-items: center;
+      border: 1px solid #cbe1f5;
+    }
+
+    .about-text {
+      flex: 2;
+      min-width: 280px;
+    }
+
+    .about-text h2 {
+      font-size: 2.2rem;
+      color: #113753;
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .about-text p {
+      font-size: 1.2rem;
+      margin-bottom: 1.2rem;
+      color: #1c415d;
+    }
+
+    .about-highlight {
+      background: #e9f2fa;
+      padding: 1.3rem;
+      border-radius: 1.5rem;
+      color: #02233b;
+      font-weight: 500;
+      border-left: 6px solid #1e5e91;
+    }
+
+    .about-stats {
+      flex: 1;
+      background: #e3effa;
+      border-radius: 2rem;
+      padding: 2rem 1.8rem;
+      text-align: center;
+    }
+
+    .about-stats i {
+      font-size: 3rem;
+      color: #1b5583;
+    }
+
+    /* contact section + form */
+    .contact-section {
+      background: white;
+      border-radius: 3rem;
+      padding: 2.8rem;
+      box-shadow: 0 15px 30px #ccdeef;
+      margin: 3rem 0 2rem;
+    }
+
+    .contact-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+    }
+
+    .contact-info {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .contact-info h3 {
+      font-size: 2rem;
+      color: #0b2c44;
+      margin-bottom: 1.5rem;
+    }
+
+    .info-line {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 1rem 0;
+      background: #f0f7fe;
+      padding: 0.9rem 1.5rem;
+      border-radius: 40px;
+      font-size: 1.1rem;
+    }
+
+    .info-line i {
+      font-size: 1.6rem;
+      color: #1b5885;
+      width: 32px;
+    }
+
+    .info-line a {
+      color: #1e4d77;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .info-line a:hover {
+      text-decoration: underline;
+    }
+
+    .contact-form {
+      flex: 2;
+    }
+
+    .form-group {
+      margin-bottom: 1.3rem;
+    }
+
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      border: 2px solid #dae9f5;
+      border-radius: 40px;
+      font-size: 1rem;
+      transition: 0.2s;
+      background: #fbfdff;
+    }
+
+    .form-group textarea {
+      border-radius: 30px;
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-group input:focus, .form-group textarea:focus {
+      border-color: #1f6193;
+      outline: none;
+      background: white;
+    }
+
+    .btn-submit {
+      background: #1a4f79;
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 600;
+      padding: 1rem 2.2rem;
+      border: none;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      box-shadow: 0 10px 15px -7px #1f5582;
+    }
+
+    .btn-submit:hover {
+      background: #0f3d60;
+      transform: scale(1.02);
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 1rem;
+      color: #456f94;
+    }
+
+    /* message toast */
+    .toast-msg {
+      background: #104c31;
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 60px;
+      font-weight: 500;
+      box-shadow: 0 5px 20px #022b1d;
+    }
+  </style>
+</head>
+<body>
+<div class="dashboard-bg">
+  <div class="container">
+
+    <!-- header with name & IT Student -->
+    <div class="hero-header">
+      <div class="identity">
+        <h1>Anter Bol Gatluak</h1>
+        <span class="tag"><i class="fas fa-laptop-code" style="margin-right: 8px;"></i>IT Student · programmer · web developer</span>
+      </div>
+      <div class="badge-panel">
+        <div class="badge"><i class="fas fa-map-pin"></i> frontend craft</div>
+        <div class="badge"><i class="fas fa-code"></i> 10+ projects</div>
+      </div>
+    </div>
+
+    <!-- DASHBOARD section (interesting metrics) -->
+    <div class="dashboard-grid">
+      <div class="stat-card">
+        <div class="card-icon"><i class="fas fa-diagram-project"></i></div>
+        <h3>active projects</h3>
+        <p>5 ongoing, 2 in prototype</p>
+        <a href="#" class="mini-link" onclick="showProjectModal('ecom')">preview e‑commerce <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="stat-card">
+        <div class="card-icon"><i class="fas fa-rocket"></i></div>
+        <h3>productivity</h3>
+        <p>current stack: React, Node, Python</p>
+        <a href="#" class="mini-link" onclick="showProjectModal('taskflow')">view taskflow <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="stat-card">
+        <div class="card-icon"><i class="fas fa-globe"></i></div>
+        <h3>this site</h3>
+        <p>dashboard + project reader + contact</p>
+        <a href="#about" class="mini-link">about me <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+
+    <!-- PROJECTS preview (click to read full inside) -->
+    <div class="section-title" id="projects">
+      <i class="fas fa-folder-open"></i> 
+      <span>my projects — click any to read details</span>
+    </div>
+    <div class="project-grid">
+      <!-- project 1 -->
+      <div class="project-card">
+        <div class="project-img"><i class="fas fa-cart-shopping"></i></div>
+        <div class="project-content">
+          <h3>AfroMarket</h3>
+          <p>E‑commerce for local artisans · MERN stack</p>
+          <button class="btn-detail" onclick="showProjectModal('ecom')"><i class="fas fa-book-open"></i> read inside</button>
+        </div>
+      </div>
+      <!-- project 2 -->
+      <div class="project-card">
+        <div class="project-img"><i class="fas fa-tasks"></i></div>
+        <div class="project-content">
+          <h3>TaskFlow</h3>
+          <p>Productivity dashboard · Vue + laravel</p>
+          <button class="btn-detail" onclick="showProjectModal('taskflow')"><i class="fas fa-book-open"></i> read inside</button>
+        </div>
+      </div>
+      <!-- project 3 -->
+      <div class="project-card">
+        <div class="project-img"><i class="fas fa-robot"></i></div>
+        <div class="project-content">
+          <h3>DevHelper AI</h3>
+          <p>Python chatbot for dev docs · fine‑tuned LLM</p>
+          <button class="btn-detail" onclick="showProjectModal('aihelper')"><i class="fas fa-book-open"></i> read inside</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL for project reading (inside view) -->
+    <div id="projectModal" class="modal" onclick="if(event.target===this) hideModal()">
+      <div class="modal-content">
+        <span class="close-modal" onclick="hideModal()">&times;</span>
+        <h2 class="modal-title" id="modalProjectTitle">AfroMarket</h2>
+        <div class="modal-body" id="modalProjectDesc">
+          <!-- filled by js -->
+        </div>
+        <div><i class="fas fa-code-branch"></i> tech stack: <span id="modalTech">MongoDB, Express, React, Node</span></div>
+        <div style="margin-top:1rem;"><i class="fas fa-calendar"></i> launched 2025 · active maintenance</div>
+      </div>
+    </div>
+
+    <!-- ABOUT ME - interesting & readable -->
+    <div class="about-wrap" id="about">
+      <div class="about-text">
+        <h2><i class="fas fa-user-astronaut" style="color: #1f6193;"></i> about Anter</h2>
+        <p>I'm an <strong>IT student</strong> with a serious love for coding — I breathe frontend, but I also enjoy the logic of backend. I believe beautiful code should be readable and tell a story. Originally from [Your region], now building digital tools that make life easier.</p>
+        <div class="about-highlight">
+          <i class="fas fa-quote-left" style="margin-right: 6px; opacity: 0.7;"></i> 
+          I design like a user, code like a craftsman. Every project is a conversation between logic and creativity.
+        </div>
+        <p style="margin-top: 1rem;">🔹 programmer (Python, JS, C#)  🔹 web developer (React, Vue, Tailwind)  🔹 always learning</p>
+      </div>
+      <div class="about-stats">
+        <i class="fas fa-medal"></i>
+        <h3 style="margin: 0.7rem 0;">5+ hackathons</h3>
+        <p>winner · regional codefest 2024</p>
+        <hr style="margin: 1.2rem 0; border: 1px dashed #9bb8da;">
+        <i class="fas fa-clock"></i>
+        <p>500+ contributions on GitHub last year</p>
+        <p><i class="fas fa-heart" style="color:#bb2f4b;"></i> open source enthusiast</p>
+      </div>
+    </div>
+
+    <!-- CONTACT + MESSAGING (with reply simulation) -->
+    <div class="contact-section" id="contact">
+      <div class="contact-flex">
+        <div class="contact-info">
+          <h3><i class="fas fa-paper-plane"></i> let's connect</h3>
+          <div class="info-line"><i class="fas fa-envelope"></i> <a href="mailto:anterbol2@gmail.com">anterbol2@gmail.com</a></div>
+          <div class="info-line"><i class="fas fa-envelope"></i> <a href="mailto:gatluakanterbol@gmail.com">gatluakanterbol@gmail.com</a></div>
+          <div class="info-line"><i class="fas fa-phone-alt"></i> <a href="tel:+251932159968">+251 932 159 968</a></div>
+          <div class="info-line"><i class="fab fa-github"></i> <a href="#">github.com/anterbol</a></div>
+          <div style="margin-top: 2rem; background: #e1effb; border-radius: 30px; padding: 1.2rem;">
+            <i class="fas fa-reply-all"></i> I read every message and reply within 24h.
+          </div>
+        </div>
+        <div class="contact-form">
+          <form id="contactForm">
+            <div class="form-group">
+              <input type="text" id="nameInput" placeholder="your name" required>
+            </div>
+            <div class="form-group">
+              <input type="email" id="emailInput" placeholder="email address" required>
+            </div>
+            <div class="form-group">
+              <textarea id="msgInput" placeholder="your message... I'll reply promptly" required></textarea>
+            </div>
+            <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> send message</button>
+          </form>
+          <div id="liveToast" style="margin-top: 1.5rem;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      ⚡ Anter Bol Gatluak — IT student & developer · dashboard design with project reader & contact
+    </div>
+  </div>
+</div>
+
+<script>
+  // ----- PROJECT DETAILS (read inside) -----
+  const projects = {
+    ecom: {
+      title: 'AfroMarket – e‑commerce for artisans',
+      description: 'AfroMarket is a full‑stack e‑commerce platform built to connect local African artisans with global buyers. It features real‑time inventory, Stripe payments, and a dashboard for vendors. I designed the frontend with React and Tailwind, while the backend runs on Node.js and MongoDB. The project taught me how to optimize image delivery and handle complex cart logic.',
+      tech: 'React, Node.js, Express, MongoDB, Tailwind, Stripe API'
+    },
+    taskflow: {
+      title: 'TaskFlow – smart productivity suite',
+      description: 'TaskFlow helps teams organize sprints and personal to‑dos. It includes drag‑drop boards, time tracking, and automated progress reports. Built with Vue 3, Pinia, and Laravel. I contributed to the real‑time WebSocket notifications and the responsive UI. It’s used by two local startups for daily task management.',
+      tech: 'Vue 3, Pinia, Laravel, MySQL, Pusher'
+    },
+    aihelper: {
+      title: 'DevHelper AI – chatbot for developers',
+      description: 'DevHelper AI is a Python‑based chatbot that answers programming questions using a fine‑tuned language model. It indexes documentation from popular frameworks and provides code snippets. I worked on the retrieval‑augmented generation pipeline and the clean chat interface using FastAPI + React. The model runs on a small GPU instance.',
+      tech: 'Python, FastAPI, React, Transformers, ChromaDB'
+    }
+  };
+
+  function showProjectModal(projectKey) {
+    const modal = document.getElementById('projectModal');
+    const titleEl = document.getElementById('modalProjectTitle');
+    const descEl = document.getElementById('modalProjectDesc');
+    const techEl = document.getElementById('modalTech');
+    const data = projects[projectKey] || projects.ecom;
+    titleEl.innerText = data.title;
+    descEl.innerText = data.description;
+    techEl.innerText = data.tech;
+    modal.style.display = 'flex';
+  }
+
+  function hideModal() {
+    document.getElementById('projectModal').style.display = 'none';
+  }
+
+  // click outside modal closes (already in onclick on modal backdrop)
+
+  // ---------- CONTACT FORM (simulate reply message) ----------
+  const form = document.getElementById('contactForm');
+  const toastDiv = document.getElementById('liveToast');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('nameInput').value.trim();
+    const email = document.getElementById('emailInput').value.trim();
+    const msg = document.getElementById('msgInput').value.trim();
+
+    if (!name || !email || !msg) {
+      showToast('⚠️ please fill all fields', '#b63e3e');
+      return;
+    }
+
+    // show a nice "will reply" message
+    showToast(`✅ Thanks ${name}! I’ll read and reply to your message soon.`, '#1e6b4b');
+    
+    // (optional) clear form
+    document.getElementById('nameInput').value = '';
+    document.getElementById('emailInput').value = '';
+    document.getElementById('msgInput').value = '';
+
+    // In a real app you'd send to a backend; we simulate reading & replying
+  });
+
+  function showToast(text, bgColor) {
+    toastDiv.innerHTML = `<div class="toast-msg" style="background: ${bgColor};">${text}</div>`;
+    setTimeout(() => { toastDiv.innerHTML = ''; }, 5000);
+  }
+
+  // hide modal on escape
+  window.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') hideModal();
+  });
+
+  // Also handle phone/email clicks gracefully
+</script>
+
+<!-- ensure modal hidden on load -->
+<style>.modal { display: none; }</style>
+</body>
+</html>
